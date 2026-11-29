@@ -89,6 +89,8 @@ nav .logo b{color:var(--tc,var(--acc));transition:color .5s}
 .chips button .cam{font-size:11px;margin-left:5px;vertical-align:2px}
 .md{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:26px;align-items:center;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 14%,var(--panel)),var(--panel) 60%);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:900px}
 .md .vis{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#000}
+.gauge.w2{z-index:3;animation:w2in .6s ease both}
+@keyframes w2in{from{opacity:0;transform:scale(1.08)}}
 .md .vis img,.md .vis video{width:100%;height:100%;object-fit:cover;cursor:zoom-in;animation:kb 7s linear both}
 .badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--c);color:#000;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
 /* scéna bez fotky: auto se blíží ve tmě + otáčkoměr a tachometr */
@@ -132,6 +134,7 @@ nav .logo b{color:var(--tc,var(--acc));transition:color .5s}
 .own figcaption{position:absolute;inset:auto 0 0 0;padding:26px 10px 8px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(#0000,#000d);line-height:1.25}
 .own figcaption small{display:block;font-weight:500;color:#cfccc4;text-transform:none}
 .own figure.v::before{content:"▶ VIDEO";position:absolute;z-index:2;left:8px;top:8px;background:#000a;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 8px}
+.ownsc{margin-top:16px;grid-template-columns:minmax(200px,300px);background:none;border:0;padding:0}
 .none{font-size:18px;color:#dcd8cf;border-left:4px solid var(--c);padding:6px 0 6px 16px;max-width:560px}
 
 /* spot */
@@ -422,24 +425,29 @@ function dial(cls,steps,redFrom,lab,read,unit){if(unit===undefined){unit=read;re
     s+='<line class="tk'+(redFrom&&k>=redFrom?' red':'')+'" x1="'+(50+38*c)+'" y1="'+(50+38*si)+'" x2="'+(50+45*c)+'" y2="'+(50+45*si)+'"/>';
     if(steps<=10||k%2===0)s+='<text x="'+(50+29*c)+'" y="'+(52.5+29*si)+'">'+lab(k)+'</text>'}
   return '<div class="dial '+cls+'"><svg viewBox="0 0 100 100">'+s+'<line class="nd" x1="50" y1="50" x2="50" y2="12"/><circle class="hub" cx="50" cy="50" r="4"/></svg><div class="rd">'+read+'<small>'+unit+'</small></div></div>'}
+// animovaná scéna z [[hodnota, popisek], ...]: výkon, otáčkoměr, tachometr na vmax; vrací .gauge i se štítkem
+function scene(sp){const m=sp[0][0].match(/^(\d[\d ]*) k$/),n=m?+m[1].replace(/ /g,''):0;
+  const vs=sp.find(([,l])=>/km\/h/.test(l)),vmax=vs?Math.round(parseFloat(vs[0].replace(/\s/g,'').replace(',','.')))||0:0,top=vmax>360?500:400,ang=vmax?-135+270*Math.min(1,vmax/top):-135;
+  const g=el('div','gauge','<div class="road"></div><div class="car"><i></i><i></i></div><div class="v"><b data-v="'+(n?m[1]:sp[0][0])+'">'+(n?'0':sp[0][0])+'</b><span>'+(n?'koní':sp[0][1])+'</span></div><div class="dials">'+
+    dial('rev',9,7,k=>k,'×1000 ot/min')+dial('spd',top/50,0,k=>k*50,vmax?'<b data-v="'+vmax+'">'+vmax+'</b>':'','km/h')+'</div><div class="badge">Animace</div>');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{g.querySelector('.spd .nd').style.transform='rotate('+ang+'deg)';cu(g)}));return g}
+const WAVE=3500;
 function modelView(b,host){
-  const chips=el('div','chips'),md=el('div','md');chips.style.setProperty('--cyc',CYC+'ms');let cur=-1,timer=null;
+  const chips=el('div','chips'),md=el('div','md');let cur=-1,timer=null,wt=null;
+  const dur=()=>b.models[cur][3]?CYC+WAVE:CYC;
   const draw=k=>{cur=(k+b.models.length)%b.models.length;const [name,tag,sp,img]=b.models[cur];
     [...chips.children].forEach((c,j)=>{c.classList.toggle('on',j===cur)});
     const vis=el('div','vis');
     if(img&&img[0]==='@'){const v=mkVid(img.slice(1));v.autoplay=true;v.preload='auto';vis.append(v,el('div','badge','Natočil jsem já'));v.onclick=()=>zvid(img.slice(1),b.name+' '+name+' · vlastní video');v.play().catch(()=>{})}
     else if(img){const im=new Image();im.src=I(img);im.alt=b.name+' '+name;im.onclick=()=>zimg(img,b.name+' '+name+' · vyfotil jsem já');vis.append(im,el('div','badge','Vyfotil jsem já'))}
-    else{const m=sp[0][0].match(/^(\d[\d ]*) k$/),n=m?+m[1].replace(/ /g,''):0;
-      const vs=sp.find(([,l])=>/km\/h/.test(l)),vmax=vs?Math.round(parseFloat(vs[0].replace(/\s/g,'').replace(',','.')))||0:0,top=vmax>360?500:400,ang=vmax?-135+270*Math.min(1,vmax/top):-135;
-      const g=el('div','gauge','<div class="road"></div><div class="car"><i></i><i></i></div><div class="v"><b data-v="'+(n?m[1]:sp[0][0])+'">'+(n?'0':sp[0][0])+'</b><span>'+(n?'koní':sp[0][1])+'</span></div><div class="dials">'+
-        dial('rev',9,7,k=>k,'×1000 ot/min')+dial('spd',top/50,0,k=>k*50,vmax?'<b data-v="'+vmax+'">'+vmax+'</b>':'','km/h')+'</div>');
-      vis.append(g,el('div','badge','Animace'));
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{g.querySelector('.spd .nd').style.transform='rotate('+ang+'deg)'}))}
+    else vis.append(scene(sp));
+    clearTimeout(wt);chips.style.setProperty('--cyc',dur()+'ms');
+    if(img)wt=setTimeout(()=>{const g=scene(sp);g.classList.add('w2');vis.append(g)},WAVE); // druhá vlna: po fotce/videu animace
     const tx=el('div','','<div class="kick">'+short(b)+' · '+String(cur+1).padStart(2,'0')+' / '+String(b.models.length).padStart(2,'0')+'</div><h4>'+name+'</h4><div class="tg">'+tag+'</div><dl>'+sp.map(([v,l])=>'<div><dt data-v="'+v+'">'+v+'</dt><dd>'+l+'</dd></div>').join('')+'</dl>');
     md.innerHTML='';md.append(vis,tx);md.style.animation='none';md.offsetWidth;md.style.animation='tabin .45s cubic-bezier(.2,.8,.2,1)';cu(md)};
   b.models.forEach(([name,,,img],k)=>{const c=el('button','',name+(img?'<span class="cam">📷</span>':''));c.onclick=()=>{draw(k);start()};chips.append(c)});
-  const start=()=>{clearInterval(timer);timer=setInterval(()=>{if(!chips.classList.contains('hold'))draw(cur+1)},CYC)};
-  const stop=()=>{clearInterval(timer);timer=null};
+  const start=()=>{clearTimeout(timer);timer=setTimeout(function t(){if(chips.classList.contains('hold'))timer=setTimeout(t,1000);else{draw(cur+1);start()}},dur())};
+  const stop=()=>{clearTimeout(timer);clearTimeout(wt);timer=null};
   [chips,md].forEach(x=>{x.addEventListener('mouseenter',()=>chips.classList.add('hold'));x.addEventListener('mouseleave',()=>chips.classList.remove('hold'))});
   host.append(chips,md);return {start:()=>{draw(cur<0?0:cur);start()},stop};
 }
@@ -463,8 +471,8 @@ B.forEach((b,k)=>{
     (b.clips||[]).forEach(([f,t])=>{const fg=el('figure','v');const v=mkVid(f);fg.append(v,el('figcaption','',t+'<small>Vlastní video</small>'));fg.onclick=()=>zvid(f,t+' · vlastní video');new IntersectionObserver(([en])=>{en.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.5}).observe(fg);ow.append(fg)});
     b.mine.forEach(([f,t,wh])=>{const fg=el('figure');const im=new Image();im.loading='lazy';im.src=I(f);im.alt=t;fg.append(im,el('figcaption','',t+'<small>'+wh+'</small>'));fg.onclick=()=>zimg(f,t+' · '+wh);ow.append(fg)});
     T.own.append(ow)}
-  else T.own.append(el('div','none','Tuhle značku jsem naživo ještě nevyfotil. Až ji potkám, bude tady.'));
-  const pick=id=>{[...st.children].forEach(x=>x.classList.toggle('on',x.dataset.t===id));Object.entries(T).forEach(([n,x])=>x.classList.toggle('on',n===id));if(id==='mod')mv.start();else mv.stop();if(id==='star')cu(T.star)};
+  else T.own.append(el('div','none','Tuhle značku jsem naživo ještě nevyfotil. Až ji potkám, bude tady. Zatím aspoň animace: '+b.h+'.'),el('div','md ownsc'));
+  const pick=id=>{[...st.children].forEach(x=>x.classList.toggle('on',x.dataset.t===id));Object.entries(T).forEach(([n,x])=>x.classList.toggle('on',n===id));if(id==='mod')mv.start();else mv.stop();if(id==='star')cu(T.star);const os=T.own.querySelector('.ownsc');if(id==='own'&&os){const v=el('div','vis');v.append(scene(b.specs.concat(...b.models.map(m=>m[2]))));os.replaceChildren(v)}};
   st.onclick=e=>{const x=e.target.closest('button');if(x)pick(x.dataset.t)};
   R.append(st,T.star,T.mod,T.own);bl.append(L,R);w.append(bl);sec.append(w);deck.append(sec);P.push(sec);
   H.push({enter:()=>pick('star'),leave:()=>mv.stop()});pick('star');mv.stop()});

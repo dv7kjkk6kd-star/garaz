@@ -7,7 +7,7 @@ S uživatelem mluv česky. Chce, abys věci rovnou dělal a zbytečně se neptal
 - Vodorovný „deck“: úvodní obrazovka + jedna celá obrazovka na značku, přepíná se do strany (šipky dole, kolečko, klávesy ←/→, záložky nahoře). Neroluje se shora dolů.
 - Pořadí značek: Lamborghini, Porsche, Bugatti, Ferrari, Koenigsegg, BMW M, Mercedes-AMG, Audi Sport, McLaren, Aston Martin.
 - Na obrazovce značky: vlevo reklamní „spot“ na výšku (styl TikTok/Stories, střídá fotky a textové karty), vpravo tři záložky: Hlavní hvězda / Nejlepší modely / Vyfotil jsem já.
-- Modely se samy střídají po 6 s. Model bez vlastní fotky ukazuje animovanou scénu: noční silnice, blížící se světla, výkon, otáčkoměr a tachometr (štítek „Animace“).
+- Modely se samy střídají po 6 s. Model bez vlastní fotky ukazuje animovanou scénu: noční silnice, blížící se světla, výkon, otáčkoměr a tachometr (štítek „Animace“, funkce `scene()`). Model s fotkou/videem ukáže po 3,5 s jako druhou vlnu stejnou scénu (cyklus pak 9,5 s). Prázdná záložka „Vyfotil jsem já“ ukazuje scénu hlavní hvězdy.
 
 ## Kde jsou data
 Vše je v poli `const B=[...]` ve skriptu v `index.html`. Jedna značka:
