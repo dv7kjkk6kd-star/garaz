@@ -7,7 +7,7 @@ S uživatelem mluv česky. Chce, abys věci rovnou dělal a zbytečně se neptal
 - Vodorovný „deck“: úvodní obrazovka + jedna celá obrazovka na značku, přepíná se do strany (šipky dole, kolečko, klávesy ←/→, záložky nahoře). Neroluje se shora dolů.
 - Pořadí značek: Lamborghini, Porsche, Bugatti, Ferrari, Koenigsegg, BMW M, Mercedes-AMG, Audi Sport, McLaren, Aston Martin.
 - Na obrazovce značky: vlevo reklamní „spot“ na výšku (styl TikTok/Stories, střídá fotky a textové karty), vpravo tři záložky: Hlavní hvězda / Nejlepší modely / Vyfotil jsem já.
-- Modely se samy střídají po 6 s. Model bez vlastní fotky ukazuje animovaný ukazatel výkonu (SVG oblouk + čísla, která se rozpočítají).
+- Modely se samy střídají po 6 s. Model bez vlastní fotky ukazuje animovanou scénu: noční silnice, blížící se světla, výkon, otáčkoměr a tachometr (štítek „Animace“).
 
 ## Kde jsou data
 Vše je v poli `const B=[...]` ve skriptu v `index.html`. Jedna značka:
@@ -40,7 +40,7 @@ Repozitář: `dv7kjkk6kd-star/garaz`
 
 ## Rozpracované / další kroky
 1. ~~Opravit fotky na GitHub Pages~~ hotovo (repozitář `garaz`).
-2. Animované budíky (otáčkoměr + tachometr) u každého modelu přímo v kódu — uživatel je chce místo placených AI videí.
+2. ~~Animované budíky~~ hotovo: model bez fotky = scéna (silnice, blížící se světla, otáčkoměr s řazením, tachometr na vmax), funkce `dial()`.
 3. Až uživatel dodá AI klipy (`znacka-model-cislo.mp4`, např. `bmw-m5cs-1.mp4`) do `~/Pictures/Auta web/`, sestříhat je a dosadit ke správným modelům místo ukazatelů.
 4. Uživatel chce celkově „filmovější“ vzhled: auto vyjíždějící proti divákovi, budíky, rychlé střihy jako reklama výrobce.
 5. Uživatel nechce nic platit (AI videa jen přes denní kredity zdarma, např. Kling, Google Flow).
