@@ -33,12 +33,13 @@ Vše je v poli `const B=[...]` ve skriptu v `index.html`. Jedna značka:
 - Klipy pro web: H.264, výška 960 px, 30 fps, bez zvuku, `-crf 27 -preset veryfast -movflags +faststart`, k tomu náhled JPG.
 
 ## Nasazení
-- GitHub Pages, samostatný veřejný repozitář (plánovaný název `garaz`, účet `dv7kjkk6kd-star`) → `https://dv7kjkk6kd-star.github.io/garaz/`.
+Repozitář: `dv7kjkk6kd-star/garaz`
+- GitHub Pages, samostatný veřejný repozitář `garaz` (účet `dv7kjkk6kd-star`) → `https://dv7kjkk6kd-star.github.io/garaz/`.
 - Repozitář `1` (web „Kompas klidu“) NIKDY neměnit.
-- Známý problém: na GitHubu se nezobrazovaly fotky, nejspíš se nahrály mimo složku `img/`. Ověř strukturu repozitáře a oprav ji. V `index.html` je záložní kód, který zkouší i jiná umístění souborů.
+- Starý repozitář `auta` měl soubory naplocho v kořeni (proto nešly fotky); nahrazen repozitářem `garaz`.
 
 ## Rozpracované / další kroky
-1. Opravit zobrazení fotek na GitHub Pages (struktura repozitáře).
+1. ~~Opravit fotky na GitHub Pages~~ hotovo (repozitář `garaz`).
 2. Animované budíky (otáčkoměr + tachometr) u každého modelu přímo v kódu — uživatel je chce místo placených AI videí.
 3. Až uživatel dodá AI klipy (`znacka-model-cislo.mp4`, např. `bmw-m5cs-1.mp4`) do `~/Pictures/Auta web/`, sestříhat je a dosadit ke správným modelům místo ukazatelů.
 4. Uživatel chce celkově „filmovější“ vzhled: auto vyjíždějící proti divákovi, budíky, rychlé střihy jako reklama výrobce.
