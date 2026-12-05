@@ -6,6 +6,7 @@ S uživatelem mluv česky. Chce, abys věci rovnou dělal a zbytečně se neptal
 ## Co web dělá
 - Vodorovný „deck“: úvodní obrazovka + jedna celá obrazovka na značku, přepíná se do strany (šipky dole, kolečko, klávesy ←/→, záložky nahoře). Neroluje se shora dolů.
 - Pořadí značek: Lamborghini, Porsche, Bugatti, Ferrari, Koenigsegg, BMW M, Mercedes-AMG, Audi Sport, McLaren, Aston Martin.
+- Úvod: nadpis vlevo, vpravo glóbus z teček (canvas `#globe`, pole `FAB` = továrny ve stejném pořadí jako `B`), najetí na dlaždici značky ho otočí. Písma Clash Display + Satoshi (Fontshare), karty `.sp` se světlem za myší, název značky blur-in po písmenkách (`split()`).
 - Na obrazovce značky: vlevo reklamní „spot“ na výšku (styl TikTok/Stories, střídá fotky a textové karty), vpravo tři záložky: Hlavní hvězda / Nejlepší modely / Vyfotil jsem já.
 - Modely se samy střídají po 6 s. Model bez vlastní fotky ukazuje animovanou scénu: noční silnice, blížící se světla, výkon, otáčkoměr a tachometr (štítek „Animace“, funkce `scene()`). Model s fotkou/videem ukáže po 3,5 s jako druhou vlnu stejnou scénu (cyklus pak 9,5 s). Prázdná záložka „Vyfotil jsem já“ ukazuje scénu hlavní hvězdy.
 
