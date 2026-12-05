@@ -47,7 +47,7 @@ nav .logo b{color:var(--tc,var(--acc));transition:color .5s}
 .intro .in{position:relative;z-index:2;width:100%;padding-bottom:90px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;align-items:end}
 .globe{position:relative;aspect-ratio:1/1;max-height:62svh;cursor:grab;touch-action:pan-y;justify-self:center;width:100%}
 .globe:active{cursor:grabbing}
-.globe canvas{position:static;width:100%;height:100%;display:block;mix-blend-mode:normal;opacity:1;border-radius:50%;box-shadow:inset 0 0 60px #000,0 0 0 1px #ffffff14,0 0 80px color-mix(in srgb,var(--tc,#ff5a1f) 18%,#0000);background:radial-gradient(#15130f,#08080a)}
+.globe canvas{position:static;width:100%;height:100%;display:block;mix-blend-mode:normal;opacity:1;border-radius:50%;box-shadow:inset 0 0 60px #000,0 0 0 1px #ffffff14,0 0 80px color-mix(in srgb,var(--tc,#ff5a1f) 18%,#0000);background:radial-gradient(#15130fd0,#08080ae0);backdrop-filter:blur(6px)}
 .globe figcaption{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .intro h1{font-size:clamp(56px,9.4vw,150px)}
 .intro h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
@@ -170,7 +170,7 @@ nav .logo b{color:var(--tc,var(--acc));transition:color .5s}
 .spot .card{background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--c) 55%,#000),#050505 72%);display:flex;flex-direction:column;justify-content:center;padding:26px;overflow:hidden}
 .spot .card::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(100deg,#fff0 0 60px,#ffffff10 60px 62px);animation:lines 1s linear infinite}
 @keyframes lines{to{transform:translateX(62px)}}
-.spot .card .big{position:relative;font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(36px,4vw,62px);line-height:.9;opacity:0;transform:scale(1.3) rotate(-3deg);overflow-wrap:anywhere}
+.spot .card .big{position:relative;font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(26px,2.9vw,46px);line-height:.95;opacity:0;transform:scale(1.3) rotate(-3deg);overflow-wrap:anywhere}
 .spot .card.on .big{animation:slam .55s .1s cubic-bezier(.2,1.3,.3,1) forwards}
 @keyframes slam{to{opacity:1;transform:none}}
 .spot .card .sm{position:relative;margin-top:14px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--c);font-weight:800;opacity:0}
